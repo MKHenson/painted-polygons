@@ -1,0 +1,26 @@
+---
+import { SOCIALS } from '../config';
+---
+
+<ul class="socials">
+  {
+    SOCIALS.map(({ label, url }) => (
+      <li>
+        <a class="button" href={url} rel="me noopener" target="_blank">
+          {label}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

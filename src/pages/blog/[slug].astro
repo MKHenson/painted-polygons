@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { formatDate, getPosts, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, cover, coverAlt, tags } = post.data;
+const { Content } = await render(post);
+---
+
+<Layout title={title} description={description} image={cover?.src}>
+  <article class="section wrap">
+    <header>
+      <p class="label">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <span> · Updated {formatDate(updatedDate)}</span>}
+      </p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+    </header>
+    {cover && <Image class="cover" src={cover} alt={coverAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 1120px) 100vw, 1120px" />}
+    <div class="prose body">
+      <Content components={{ YouTube }} />
+    </div>
+    {
+      tags.length > 0 && (
+        <ul class="tags">
+          {tags.map((tag) => (
+            <li class="label">{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+    <a class="back" href="/blog/">All posts</a>
+  </article>
+</Layout>
+
+<style>
+  header {
+    max-width: var(--prose-width);
+  }
+
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+  }
+
+  .lede {
+    margin-top: 16px;
+    color: var(--ink-muted);
+    font-size: 1.2rem;
+  }
+
+  .cover {
+    width: 100%;
+    margin-top: 40px;
+    border-radius: var(--radius);
+  }
+
+  .body {
+    margin-top: 40px;
+    font-size: 1.1rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 4px 10px;
+    background: var(--paper-dark);
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 32px;
+    font-weight: 700;
+  }
+</style>

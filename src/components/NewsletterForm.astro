@@ -1,0 +1,56 @@
+---
+import { NEWSLETTER_USER } from '../config';
+
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'Follow the hunt' } = Astro.props;
+const action = `https://buttondown.com/api/emails/embed-subscribe/${NEWSLETTER_USER}`;
+---
+
+<form class="newsletter" action={action} method="post">
+  <h2>{heading}</h2>
+  <p>Dev diaries, new builds and screenshots from RE-WILD, a few times a month. No spam, unsubscribe any time.</p>
+  <div class="row">
+    <label class="visually-hidden" for="newsletter-email">Email address</label>
+    <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+    <input type="hidden" name="tag" value="website" />
+    <button class="button button-solid" type="submit">Subscribe</button>
+  </div>
+</form>
+
+<style>
+  .newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  input[type='email'] {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 2px solid currentColor;
+    border-radius: var(--radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  input::placeholder {
+    color: inherit;
+    opacity: 0.55;
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import pelagic from '../assets/screenshots/pelagic.jpg';
+import mountains from '../assets/screenshots/understory-mountains.jpg';
+import night from '../assets/screenshots/understory-nightsky.jpg';
+---
+
+<Layout title="About" description="Painted Polygons is a one-person studio building RE-WILD, a WebGPU game about time travel and natural history.">
+  <section class="section wrap hero">
+    <Logo size={260} class="mascot" />
+    <div>
+      <p class="label">About</p>
+      <h1>A small studio with a wild streak.</h1>
+      <p class="lede">
+        Painted Polygons is an independent studio making RE-WILD, and the engine it runs on. Our mascot is a painted
+        dog: a wild dog that ranges far, works as a pack and never stops moving.
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap split">
+    <div class="prose">
+      <h2>The game</h2>
+      <p>
+        RE-WILD is a game about time travel and natural history. The world is procedural and endless: oceans, lakes,
+        deserts, grasslands and forests fall where a climate model of temperature and moisture puts them. A day and
+        night cycle drives the weather, and the wind, rain and wildlife sound like it.
+      </p>
+      <p>
+        It runs in the browser with nothing to install. Everything you see is drawn by an engine written from scratch for
+        WebGPU, and the level editor is part of the game.
+      </p>
+      <h2>The studio</h2>
+      <p>
+        Painted Polygons is Mathew Henson, a developer who has spent years making 3D on the web. RE-WILD is built in the
+        open, one milestone at a time, and each milestone gets a post and a video on the blog.
+      </p>
+    </div>
+    <div class="shots">
+      <Image src={pelagic} alt="Clear water lapping onto a pale beach" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 440px" />
+      <Image src={mountains} alt="Forested mountains under a hazy sky" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 440px" />
+      <Image src={night} alt="A starry night sky over the plains" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 440px" />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+  }
+
+  .hero :global(.mascot) {
+    flex: 0 0 auto;
+    width: clamp(140px, 24vw, 260px);
+    height: auto;
+  }
+
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+  }
+
+  .lede {
+    max-width: var(--prose-width);
+    margin-top: 16px;
+    font-size: 1.2rem;
+    color: var(--ink-muted);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 48px;
+    padding-top: 0;
+  }
+
+  .split .prose {
+    font-size: 1.1rem;
+  }
+
+  .split .prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .shots {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .shots img {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  @media (max-width: 760px) {
+    .hero,
+    .split {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

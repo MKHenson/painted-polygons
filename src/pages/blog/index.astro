@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Layout title="Blog" description="Dev diaries, videos and screenshots from the making of RE-WILD.">
+  <section class="section wrap">
+    <p class="label">Dev diary</p>
+    <h1>Blog</h1>
+    <p class="lede">How RE-WILD gets made: new systems, new creatures, and the videos that go with them.</p>
+    <div class="grid">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  h1 {
+    margin-top: 8px;
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+  }
+
+  .lede {
+    max-width: var(--prose-width);
+    margin-top: 16px;
+    color: var(--ink-muted);
+    font-size: 1.15rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px 32px;
+    margin-top: 48px;
+  }
+</style>

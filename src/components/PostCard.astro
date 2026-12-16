@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import { shardsUrl } from '../lib/shards';
+import { formatDate, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, cover, coverAlt } = post.data;
+const fallback = shardsUrl({ seed: post.id, cols: 8, rows: 5, width: 800, height: 450 });
+---
+
+<article class="card">
+  <a href={`/blog/${post.id}/`}>
+    <div class="cover" style={cover ? undefined : `background-image:${fallback}`}>
+      {cover && <Image src={cover} alt={coverAlt ?? ''} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 360px" />}
+    </div>
+    <div class="body">
+      <time class="label" datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  .cover {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-size: cover;
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%);
+  }
+
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  a:hover img {
+    transform: scale(1.04);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 16px;
+  }
+
+  time {
+    color: var(--ink-muted);
+  }
+
+  h3 {
+    font-size: 1.35rem;
+  }
+
+  a:hover h3 {
+    color: var(--sky-dark);
+  }
+
+  p {
+    color: var(--ink-muted);
+  }
+</style>

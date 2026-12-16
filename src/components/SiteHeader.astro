@@ -1,0 +1,89 @@
+---
+import Logo from './Logo.astro';
+import { NAV, SITE } from '../config';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="header">
+  <div class="inner">
+    <a class="brand" href="/">
+      <Logo size={44} />
+      <span>{SITE.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          NAV.map(({ label, href }) => (
+            <li>
+              <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--header-h);
+    background: var(--paper);
+    border-bottom: 2px solid var(--charcoal);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+    padding-inline: var(--gutter);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    gap: clamp(12px, 3vw, 28px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    font-weight: 700;
+    text-decoration: none;
+    padding-block: 4px;
+    border-bottom: 3px solid transparent;
+  }
+
+  nav a:hover {
+    border-color: var(--ochre);
+  }
+
+  nav a[aria-current='page'] {
+    border-color: var(--sky);
+  }
+
+  @media (max-width: 560px) {
+    .brand span {
+      display: none;
+    }
+  }
+</style>
