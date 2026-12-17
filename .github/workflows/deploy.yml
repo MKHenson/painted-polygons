@@ -38,6 +38,7 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_GAME_URL: ${{ vars.PUBLIC_GAME_URL }}
+          PUBLIC_CONTACT_URL: ${{ vars.PUBLIC_CONTACT_URL }}
 
       # Hashed assets never change, so they can be cached forever.
       - name: Upload assets
@@ -57,6 +58,19 @@ jobs:
           --cache-control "public, max-age=0, must-revalidate"
           --exclude "_astro/*"
           --delete
+
+      # Settings and secrets live on the function itself; this only ships new code.
+      - name: Deploy contact function
+        if: vars.SCW_CONTACT_FUNCTION_ID != ''
+        env:
+          API: https://api.scaleway.com/functions/v1beta1/regions/${{ vars.SCW_REGION }}/functions/${{ vars.SCW_CONTACT_FUNCTION_ID }}
+          TOKEN: ${{ secrets.SCW_SECRET_KEY }}
+        run: |
+          (cd functions/contact && npm ci --omit=dev && zip -q -r ../../contact.zip .)
+          size=$(stat -c %s contact.zip)
+          url=$(curl --fail-with-body -sS -H "X-Auth-Token: $TOKEN" "$API/upload-url?content_length=$size" | jq -r .url)
+          curl --fail-with-body -sS -X PUT -H "Content-Type: application/octet-stream" --data-binary @contact.zip "$url"
+          curl --fail-with-body -sS -X POST -H "X-Auth-Token: $TOKEN" -H "Content-Type: application/json" -d '{}' "$API/deploy"
 
       - name: Purge Edge Services cache
         if: vars.SCW_EDGE_PIPELINE_ID != ''

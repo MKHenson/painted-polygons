@@ -1,0 +1,8 @@
+{
+  "name": "contact",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "altcha": "^3.9.0"
+  }
+}

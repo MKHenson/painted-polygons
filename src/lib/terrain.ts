@@ -103,6 +103,8 @@ export interface DrawOptions {
   pal?: PaletteName;
   light?: GroundLight | null;
   pulses?: Pulse[];
+  /** Focal length in pixels. Defaults to the canvas width times FOCAL. */
+  focal?: number;
 }
 
 interface Vertex {
@@ -130,6 +132,8 @@ export interface WorldOptions {
   far?: number;
   amp?: number;
   base?: number;
+  /** How many canvas widths the mesh spans at FOCAL. Columns scale with it to keep triangles the same size. */
+  spread?: number;
   clearing?: { x: number; z: number; r: number } | null;
 }
 
@@ -139,13 +143,14 @@ export class World {
   private readonly proj: Projected[];
   private readonly far: number;
 
-  constructor({ seed, cols = 44, rows = 24, near = 1.15, far = 16, amp = 1.6, base = 0.18, clearing = null }: WorldOptions) {
+  constructor({ seed, cols = 44, rows = 24, near = 1.15, far = 16, amp = 1.6, base = 0.18, spread = 1, clearing = null }: WorldOptions) {
     const r = rng(seed);
+    cols = Math.round(cols * spread);
     this.far = far;
     for (let j = 0; j <= rows; j++) {
       const z0 = near * Math.pow(far / near, j / rows);
       for (let i = 0; i <= cols; i++) {
-        const u = (i / cols) * 2 - 1 + (i > 0 && i < cols ? ((r() - 0.5) * 0.7) / cols : 0);
+        const u = ((i / cols) * 2 - 1) * spread + (i > 0 && i < cols ? ((r() - 0.5) * 0.7 * spread) / cols : 0);
         const z = z0 * (1 + (j > 0 && j < rows ? (r() - 0.5) * 0.06 : 0));
         const x = u * z * 0.98;
         const farK = smooth(clamp((z - 3) / 9, 0, 1));
@@ -154,7 +159,7 @@ export class World {
           const d = Math.hypot(x - clearing.x, z - clearing.z);
           h *= lerp(0.08, 1, smooth(clamp((d - clearing.r) / (clearing.r * 1.6), 0, 1)));
         }
-        const dist = Math.hypot(u * 0.6, 1 - j / rows);
+        const dist = Math.hypot(clamp(u, -1, 1) * 0.6, 1 - j / rows);
         this.verts.push({ x, z, h, delay: clamp(0.05 + dist * 0.55 + (r() - 0.5) * 0.12, 0, 0.8) });
       }
     }
@@ -185,9 +190,9 @@ export class World {
     return best.h;
   }
 
-  draw(g: CanvasRenderingContext2D, W: number, H: number, { horizon, T = 1.2, pal = 'night', light = null, pulses = [] }: DrawOptions) {
+  draw(g: CanvasRenderingContext2D, W: number, H: number, { horizon, T = 1.2, pal = 'night', light = null, pulses = [], focal }: DrawOptions) {
     const P = PALETTES[pal];
-    const f = W * FOCAL;
+    const f = focal ?? W * FOCAL;
     const lw = Math.max(1, W / 1300);
     for (let k = 0; k < this.verts.length; k++) {
       const v = this.verts[k];
@@ -210,6 +215,7 @@ export class World {
       const B = this.proj[t[1]];
       const C = this.proj[t[2]];
       if (A.sy > H + 40 && B.sy > H + 40 && C.sy > H + 40) continue;
+      if ((A.sx < -40 && B.sx < -40 && C.sx < -40) || (A.sx > W + 40 && B.sx > W + 40 && C.sx > W + 40)) continue;
       const fill = smooth(clamp(((A.p + B.p + C.p) / 3 - 0.35) / 0.65, 0, 1));
       const far = clamp((A.z - 2) / (this.far - 2), 0, 1);
       let c = this.shade(A, B, C, far, P, light);

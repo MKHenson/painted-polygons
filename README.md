@@ -43,6 +43,38 @@ Posts can use `<YouTube id="..." title="..." />` without importing it.
 The signup form posts to the [Buttondown](https://buttondown.com) list named in
 `NEWSLETTER_USER`. Subscribers added from the site are tagged `website`.
 
+## Contact form
+
+The Contact page form posts to a Scaleway Serverless Function (`functions/contact/handler.js`). Spam is
+stopped by a honeypot field and an [ALTCHA](https://altcha.org) proof-of-work check: the function issues a
+signed challenge (`GET`), the browser solves it, and the function verifies the solution before sending the
+message (`POST`) through Scaleway Transactional Email to a private inbox, with the visitor's address as
+`Reply-To`. No third-party service is involved.
+
+One-time setup:
+
+1. **HMAC key**: generate a random secret for signing challenges, e.g. `openssl rand -hex 32`.
+2. **API key**: in Scaleway IAM create an application with `TransactionalEmailEmailApiCreate` (or
+   `TransactionalEmailFullAccess`) on the project, and an API key for it.
+3. **Function**: in Serverless Functions create a namespace and a function named `contact`: runtime Node 22,
+   handler `handler.handle`, public. For the first version, run `npm ci --omit=dev` in `functions/contact/`
+   and upload a zip of the folder's contents.
+4. **Function settings**:
+
+   | Name               | Kind   | Value                                                       |
+   | :----------------- | :----- | :---------------------------------------------------------- |
+   | `ALLOWED_ORIGINS`  | env    | `https://www.paintedpolygons.com,http://localhost:4321`     |
+   | `MAIL_FROM`        | env    | `contact@paintedpolygons.com` (a TEM-verified domain)       |
+   | `MAIL_TO`          | secret | The inbox that receives messages                            |
+   | `TEM_PROJECT_ID`   | env    | Scaleway project ID                                         |
+   | `TEM_REGION`       | env    | `fr-par`                                                    |
+   | `TEM_SECRET_KEY`   | secret | Secret key from step 2                                      |
+   | `ALTCHA_HMAC_KEY`  | secret | HMAC key from step 1                                        |
+
+5. **GitHub**: set `PUBLIC_CONTACT_URL` to the function's endpoint and `SCW_CONTACT_FUNCTION_ID` to the
+   function's ID. Later pushes to `main` redeploy
+   the function code.
+
 ## Deployment
 
 Pushing to `main` builds the site and syncs `dist/` to a Scaleway Object Storage bucket, then
@@ -56,5 +88,7 @@ purges the Edge Services cache.
 | `SCW_BUCKET`            | variable | Site bucket name                               |
 | `SCW_EDGE_PIPELINE_ID`  | variable | Edge Services pipeline to purge (optional)     |
 | `PUBLIC_GAME_URL`       | variable | Origin of the RE-WILD client                   |
+| `PUBLIC_CONTACT_URL`    | variable | Contact function endpoint                      |
+| `SCW_CONTACT_FUNCTION_ID` | variable | Contact function to redeploy (optional)      |
 
 All of these live in the `production` environment of the GitHub repo.

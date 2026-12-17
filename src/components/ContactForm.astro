@@ -1,0 +1,134 @@
+---
+import { CONTACT_URL } from '../config';
+---
+
+<form class="contact" data-contact={CONTACT_URL}>
+  <label>
+    <span class="label">Name</span>
+    <input type="text" name="name" autocomplete="name" maxlength="100" required />
+  </label>
+  <label>
+    <span class="label">Email</span>
+    <input type="email" name="email" autocomplete="email" maxlength="200" required />
+  </label>
+  <label>
+    <span class="label">Message</span>
+    <textarea name="message" rows="7" minlength="10" maxlength="5000" required></textarea>
+  </label>
+  <label class="trap" aria-hidden="true">
+    Website
+    <input type="text" name="website" tabindex="-1" autocomplete="off" />
+  </label>
+  <altcha-widget challenge={CONTACT_URL} auto="onfocus" display="invisible"></altcha-widget>
+  <div class="row">
+    <button class="button button-solid" type="submit">Send message</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<script>
+  import 'altcha';
+
+  interface Altcha extends HTMLElement {
+    verify(): Promise<{ payload: string } | null>;
+    reset(): void;
+  }
+
+  const form = document.querySelector<HTMLFormElement>('form[data-contact]');
+  const status = form?.querySelector<HTMLElement>('.status');
+  const button = form?.querySelector<HTMLButtonElement>('button[type=submit]');
+  const altcha = form?.querySelector<Altcha>('altcha-widget');
+
+  if (form && status && button && altcha) {
+    const show = (text: string, ok: boolean) => {
+      status.textContent = text;
+      status.dataset.ok = String(ok);
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      show('Sending…', true);
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        if (!data.altcha) data.altcha = (await altcha.verify())?.payload ?? '';
+        const res = await fetch(form.dataset.contact ?? '', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(out.error);
+        form.reset();
+        show('Thanks, your message is on its way.', true);
+      } catch (err) {
+        show((err instanceof Error && err.message) || 'Your message could not be sent. Please try again later.', false);
+      } finally {
+        altcha.reset();
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 18px;
+  }
+
+  label {
+    display: grid;
+    gap: 6px;
+  }
+
+  .label {
+    color: var(--umber);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid rgb(29 26 23 / 0.25);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.6);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--link);
+    outline: none;
+  }
+
+  .trap {
+    position: absolute;
+    left: -10000px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .status {
+    color: var(--ink-muted);
+  }
+
+  .status[data-ok='false'] {
+    color: #b3261e;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+</style>

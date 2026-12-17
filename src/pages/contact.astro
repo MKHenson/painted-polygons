@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageBand from '../components/PageBand.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { SITE } from '../config';
+import ContactForm from '../components/ContactForm.astro';
 ---
 
 <Layout title="Contact" description="Get in touch with Painted Polygons about RE-WILD, press or collaboration.">
@@ -10,10 +10,10 @@ import { SITE } from '../config';
   <section class="section wrap">
     <div class="grid">
       <div class="glass glass-light panel block">
-        <p class="label">Email</p>
+        <p class="label">Message</p>
         <h2>Write to the studio</h2>
-        <p>For press, collaboration, bug reports or just to share a screenshot.</p>
-        <a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <p>For press, collaboration, bug reports or just to share a screenshot. Replies come by email.</p>
+        <ContactForm />
       </div>
       <div class="glass glass-light panel block">
         <p class="label">Socials</p>
@@ -29,6 +29,7 @@ import { SITE } from '../config';
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: start;
     gap: 28px;
   }
 
@@ -51,11 +52,7 @@ import { SITE } from '../config';
     color: var(--ink-muted);
   }
 
-  .email {
-    font-family: var(--font-mono);
-    font-size: clamp(1.05rem, 2.6vw, 1.35rem);
-    font-weight: 600;
-    color: var(--link);
-    overflow-wrap: anywhere;
+  .block > :global(.contact) {
+    align-self: stretch;
   }
 </style>

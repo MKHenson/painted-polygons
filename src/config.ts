@@ -9,6 +9,9 @@ export const SITE = {
 export const GAME_URL: string =
   import.meta.env.PUBLIC_GAME_URL || 'https://rewild-client.s3-website.fr-par.scw.cloud';
 
+/** Endpoint of the contact function (functions/contact). */
+export const CONTACT_URL: string = import.meta.env.PUBLIC_CONTACT_URL || '';
+
 /** Buttondown username. The newsletter form posts to this list. */
 export const NEWSLETTER_USER = 'painted-polygons';
 
