@@ -1,69 +1,100 @@
 ---
 import NewsletterForm from './NewsletterForm.astro';
-import ShardBand from './ShardBand.astro';
 import SocialLinks from './SocialLinks.astro';
-import { NAV, SITE } from '../config';
+import { NAV, PLAY, SITE } from '../config';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
-  <ShardBand seed="footer" />
+<footer class="footer on-night">
+  <canvas data-ridge aria-hidden="true"></canvas>
   <div class="wrap content">
-    <NewsletterForm />
+    <div class="glass panel">
+      <NewsletterForm />
+    </div>
     <div class="side">
       <SocialLinks />
       <nav aria-label="Footer">
+        <a href={PLAY.href}>{PLAY.label}</a>
         {NAV.map(({ label, href }) => <a href={href}>{label}</a>)}
         <a href="/rss.xml">RSS</a>
       </nav>
-      <p class="label copyright">© {year} {SITE.name}</p>
+      <p class="readout copyright">© {year} {SITE.name} · T −0 yrs</p>
     </div>
   </div>
 </footer>
 
+<script>
+  import { World, formStrip } from '../lib/terrain';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-ridge]');
+  const world = new World({ seed: 31, cols: 40, rows: 16, near: 1.4, far: 14, amp: 1.0, base: 0.14 });
+  if (canvas) {
+    const draw = () => formStrip(canvas, world, { horizon: (H, W) => Math.min(H * 0.3, W * 0.16), pal: 'deep', ms: 0, stars: 7 });
+    draw();
+    let timer = 0;
+    addEventListener('resize', () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(draw, 150);
+    });
+  }
+</script>
+
 <style>
   .footer {
-    background: var(--charcoal);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    background: var(--night);
     color: var(--on-dark);
   }
 
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
   .content {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: 48px;
-    padding-block: 56px 40px;
+    padding-block: 190px 40px;
   }
 
   .side {
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
     gap: 24px;
-    justify-content: space-between;
   }
 
   nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 8px 20px;
   }
 
   nav a {
     color: var(--on-dark-muted);
+    font-weight: 600;
     text-decoration: none;
   }
 
   nav a:hover {
-    color: var(--ochre);
+    color: var(--neon);
   }
 
   .copyright {
-    color: var(--on-dark-muted);
+    color: rgb(236 230 245 / 0.55);
   }
 
   @media (max-width: 760px) {
     .content {
       grid-template-columns: 1fr;
+      padding-top: 140px;
     }
   }
 </style>

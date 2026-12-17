@@ -8,17 +8,18 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, cover, coverAlt } = post.data;
+const { title, description, pubDate, cover, coverAlt, tags } = post.data;
 const fallback = shardsUrl({ seed: post.id, cols: 8, rows: 5, width: 800, height: 450 });
 ---
 
-<article class="card">
+<article class="card glass glass-light">
   <a href={`/blog/${post.id}/`}>
     <div class="cover" style={cover ? undefined : `background-image:${fallback}`}>
       {cover && <Image src={cover} alt={coverAlt ?? ''} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 360px" />}
+      {tags.length > 0 && <span class="readout tag">{tags.join(' · ')}</span>}
     </div>
     <div class="body">
-      <time class="label" datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+      <time class="readout" datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
       <h3>{title}</h3>
       <p>{description}</p>
     </div>
@@ -26,6 +27,10 @@ const fallback = shardsUrl({ seed: post.id, cols: 8, rows: 5, width: 800, height
 </article>
 
 <style>
+  .card {
+    overflow: hidden;
+  }
+
   .card a {
     display: flex;
     flex-direction: column;
@@ -34,10 +39,10 @@ const fallback = shardsUrl({ seed: post.id, cols: 8, rows: 5, width: 800, height
   }
 
   .cover {
+    position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background-size: cover;
-    clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%);
   }
 
   .cover img {
@@ -51,11 +56,20 @@ const fallback = shardsUrl({ seed: post.id, cols: 8, rows: 5, width: 800, height
     transform: scale(1.04);
   }
 
+  .tag {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 3px 8px;
+    background: rgb(13 11 20 / 0.82);
+    color: var(--neon-light);
+  }
+
   .body {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-top: 16px;
+    padding: 18px 20px 22px;
   }
 
   time {
@@ -63,11 +77,11 @@ const fallback = shardsUrl({ seed: post.id, cols: 8, rows: 5, width: 800, height
   }
 
   h3 {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
   }
 
   a:hover h3 {
-    color: var(--sky-dark);
+    color: var(--link);
   }
 
   p {

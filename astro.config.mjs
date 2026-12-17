@@ -16,10 +16,17 @@ export default defineConfig({
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'Syne',
+      name: 'Unbounded',
       cssVariable: '--font-display',
-      weights: ['600 800'],
+      weights: ['500 800'],
       fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'IBM Plex Mono',
+      cssVariable: '--font-mono',
+      weights: [400, 600],
+      fallbacks: ['ui-monospace', 'Menlo', 'monospace'],
     },
   ],
 });

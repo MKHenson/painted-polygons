@@ -1,18 +1,27 @@
 :root {
-  --charcoal: #1d1a17;
-  --charcoal-light: #2c2722;
+  --night: #0d0b14;
+  --night-2: #17132a;
+  --violet: #3a2d4f;
+  --neon: #3fd3ff;
+  --neon-light: #9fe9ff;
+  --portal: #73b3ff;
   --umber: #6b4a2f;
   --ochre: #d9a35b;
-  --ochre-light: #e8c690;
-  --sky: #2bb3f0;
-  --sky-dark: #1580b8;
+  --ochre-light: #ebc184;
+  --link: #1580b8;
 
   --ink: #1d1a17;
   --ink-muted: #5c5148;
-  --paper: #f6efe2;
+  --paper: #f4ecdd;
   --paper-dark: #ebe0cb;
-  --on-dark: #f6efe2;
-  --on-dark-muted: #bfb3a2;
+  --on-dark: #ece6f5;
+  --on-dark-muted: #b3a9c4;
+
+  /* Older names, still read by a few components. */
+  --charcoal: var(--night);
+  --charcoal-light: #241f33;
+  --sky: var(--neon);
+  --sky-dark: var(--link);
 
   --header-h: 64px;
   --radius: 4px;
@@ -49,6 +58,8 @@ body {
 }
 
 main {
+  position: relative;
+  z-index: 1;
   flex: 1;
 }
 
@@ -60,7 +71,8 @@ h4 {
   font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 p {
@@ -79,7 +91,7 @@ svg {
 }
 
 :focus-visible {
-  outline: 3px solid var(--sky);
+  outline: 3px solid var(--neon);
   outline-offset: 2px;
 }
 
@@ -95,39 +107,146 @@ svg {
 }
 
 .label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
+/* Small data captions: time readouts, coordinates, biomes. */
+.readout {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Buttons are cut parallelograms. Panels use glass instead. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
-  border: 2px solid currentColor;
-  border-radius: var(--radius);
-  background: transparent;
-  color: inherit;
+  padding: 11px 22px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
   font: inherit;
   font-weight: 700;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  clip-path: polygon(0 0, 100% 0, 100% 70%, calc(100% - 10px) 100%, 0 100%);
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
 }
 
 .button-solid {
-  border-color: var(--sky);
-  background: var(--sky);
-  color: var(--charcoal);
+  background: var(--neon);
+  color: var(--night);
 }
 
 .button:hover {
   background: var(--ochre);
-  border-color: var(--ochre);
-  color: var(--charcoal);
+  color: var(--ink);
+}
+
+.button-solid:hover {
+  background: var(--neon-light);
+  color: var(--night);
+}
+
+.on-night .button:not(.button-solid) {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--on-dark);
+}
+
+.on-night .button:not(.button-solid):hover {
+  background: var(--ochre);
+  color: var(--ink);
+}
+
+.link {
+  display: inline-flex;
+  gap: 6px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--link);
+}
+
+.on-night .link:hover {
+  color: var(--neon);
+}
+
+/* Frosted glass, from rewild-ui's Popup. The rim lights up near the pointer (--mx, --my). */
+.glass {
+  --surface: #1c2127;
+  --glass-edge: rgb(255 255 255 / 0.12);
+  --glass-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+  position: relative;
+  isolation: isolate;
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--surface) 60%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  color: var(--on-dark);
+}
+
+/* The game's light theme glass, for panels on paper. */
+.glass-light {
+  --surface: #fffaf2;
+  --glass-edge: rgb(29 26 23 / 0.14);
+  --glass-shadow: 0 18px 50px -24px rgb(60 40 20 / 0.35);
+  color: var(--ink);
+}
+
+.glass::before,
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glass::before {
+  padding: 1px;
+  background:
+    radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.95), transparent 70%),
+    linear-gradient(var(--glass-edge), var(--glass-edge));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.glass::after {
+  z-index: -1;
+  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.09), transparent 60%);
+}
+
+.glass-light::before {
+  background:
+    radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(29 26 23 / 0.35), transparent 70%),
+    linear-gradient(var(--glass-edge), var(--glass-edge));
+}
+
+.glass-light::after {
+  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.5), transparent 60%);
+}
+
+.panel {
+  padding: clamp(20px, 4vw, 40px);
 }
 
 .prose {
@@ -140,16 +259,16 @@ svg {
 
 .prose h2 {
   margin-top: 1.8em;
-  font-size: 1.8rem;
+  font-size: 1.6rem;
 }
 
 .prose h3 {
   margin-top: 1.5em;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
 
 .prose a {
-  color: var(--sky-dark);
+  color: var(--link);
 }
 
 .prose img {
@@ -167,6 +286,7 @@ svg {
   padding: 0.1em 0.3em;
   border-radius: 3px;
   background: var(--paper-dark);
+  font-family: var(--font-mono);
   font-size: 0.9em;
 }
 
@@ -187,7 +307,7 @@ svg {
   top: -48px;
   z-index: 100;
   padding: 8px 16px;
-  background: var(--charcoal);
+  background: var(--night);
   color: var(--on-dark);
 }
 

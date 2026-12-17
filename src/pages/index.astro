@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import GameStage from '../components/GameStage.astro';
+import HomeHero from '../components/HomeHero.astro';
 import PostCard from '../components/PostCard.astro';
 import { getPosts } from '../lib/posts';
 
@@ -8,41 +8,43 @@ const latest = (await getPosts()).slice(0, 3);
 ---
 
 <Layout>
-  <GameStage />
+  <HomeHero />
 
-  <section class="section wrap intro">
-    <div>
-      <p class="label">Now in development</p>
-      <h2>Step back into the wild.</h2>
+  <section class="section wrap">
+    <div class="intro glass glass-light panel">
+      <div>
+        <p class="label">Now in development</p>
+        <h2>Step back into the wild.</h2>
+      </div>
+      <div class="prose">
+        <p>
+          RE-WILD is a game about time travel and natural history. Wander endless coasts, plains and mountains that shift
+          with the weather and the seasons, and watch the creatures that live there.
+        </p>
+        <p>
+          It runs on an engine built from scratch for WebGPU, with a level editor built into the game, so the world you
+          edit is the world you play.
+        </p>
+        <p><a class="link" href="/about/">More about the game and the studio</a></p>
+      </div>
     </div>
-    <div class="prose">
-      <p>
-        RE-WILD is a game about time travel and natural history. Wander endless coasts, plains and mountains that shift
-        with the weather and the seasons, and watch the creatures that live there.
-      </p>
-      <p>
-        It runs on an engine built from scratch for WebGPU, with a level editor built into the game, so the world you
-        edit is the world you play.
-      </p>
-      <p><a href="/about/">More about the game and the studio</a></p>
-    </div>
+
+    {
+      latest.length > 0 && (
+        <>
+          <div class="heading">
+            <h2>From the field notes</h2>
+            <a class="button" href="/blog/">All notes</a>
+          </div>
+          <div class="grid">
+            {latest.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </div>
+        </>
+      )
+    }
   </section>
-
-  {
-    latest.length > 0 && (
-      <section class="section wrap">
-        <div class="heading">
-          <h2>From the dev diary</h2>
-          <a class="button" href="/blog/">All posts</a>
-        </div>
-        <div class="grid">
-          {latest.map((post) => (
-            <PostCard post={post} />
-          ))}
-        </div>
-      </section>
-    )
-  }
 </Layout>
 
 <style>
@@ -52,13 +54,21 @@ const latest = (await getPosts()).slice(0, 3);
     gap: 48px;
   }
 
+  .intro .label {
+    color: var(--umber);
+  }
+
   .intro h2 {
     margin-top: 12px;
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
   }
 
   .intro .prose {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
+  }
+
+  .intro .prose a {
+    color: inherit;
   }
 
   .heading {
@@ -66,23 +76,23 @@ const latest = (await getPosts()).slice(0, 3);
     align-items: end;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 32px;
+    margin: clamp(56px, 8vw, 96px) 0 28px;
   }
 
   .heading h2 {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-size: clamp(1.6rem, 3.6vw, 2.4rem);
   }
 
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 40px 32px;
+    gap: 28px;
   }
 
   @media (max-width: 760px) {
     .intro {
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 20px;
     }
   }
 </style>

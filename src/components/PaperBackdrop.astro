@@ -1,0 +1,49 @@
+---
+---
+
+<canvas class="paper-backdrop" data-paper-backdrop aria-hidden="true"></canvas>
+
+<script>
+  import { World, fit } from '../lib/terrain';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-paper-backdrop]');
+  const world = new World({ seed: 41, cols: 40, rows: 18, near: 1.3, far: 15, amp: 1.2, base: 0.18 });
+
+  function draw() {
+    if (!canvas) return;
+    const [W, H] = fit(canvas);
+    const g = canvas.getContext('2d');
+    if (!g) return;
+    g.clearRect(0, 0, W, H);
+    world.draw(g, W, H, { horizon: H * 0.32, pal: 'paper' });
+    // Fade the far ridges into the paper.
+    const fade = g.createLinearGradient(0, 0, 0, H * 0.45);
+    fade.addColorStop(0, 'rgba(0,0,0,1)');
+    fade.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'destination-out';
+    g.fillStyle = fade;
+    g.fillRect(0, 0, W, H * 0.45);
+    g.globalCompositeOperation = 'source-over';
+  }
+
+  let timer = 0;
+  addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(draw, 150);
+  });
+  draw();
+</script>
+
+<style>
+  .paper-backdrop {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    width: 100%;
+    height: 50vh;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import sky from '../assets/screenshots/understory-nightsky.jpg';
+
+interface Props {
+  label: string;
+  title: string;
+  lede?: string;
+  readout?: string;
+}
+
+const { label, title, lede, readout } = Astro.props;
+---
+
+<section class="band on-night">
+  <Image src={sky} alt="" widths={[960, 1600, 2560]} sizes="100vw" loading="eager" />
+  <canvas data-band aria-hidden="true"></canvas>
+  <div class="wrap content">
+    <p class="label">{label}</p>
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    {readout && <p class="readout">{readout}</p>}
+    <slot />
+  </div>
+</section>
+
+<script>
+  import { World, formStrip } from '../lib/terrain';
+
+  const world = new World({ seed: 21, cols: 40, rows: 14, near: 1.6, far: 14, amp: 0.9, base: 0.12 });
+  document.querySelectorAll<HTMLCanvasElement>('[data-band]').forEach((canvas) => {
+    const draw = (ms: number) => formStrip(canvas, world, { horizon: (H) => H * 0.78, pal: 'night', ms });
+    draw(1700);
+    let timer = 0;
+    addEventListener('resize', () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => draw(0), 150);
+    });
+  });
+</script>
+
+<style>
+  .band {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 320px;
+    overflow: hidden;
+    background: var(--night);
+    color: var(--on-dark);
+  }
+
+  .band :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+    filter: brightness(0.75) saturate(1.1);
+  }
+
+  .band::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgb(9 7 16 / 0.85), rgb(9 7 16 / 0.35) 70%);
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+  }
+
+  .content {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    gap: 14px;
+    padding-block: 64px 104px;
+  }
+
+  .label {
+    color: var(--neon);
+  }
+
+  h1 {
+    max-width: 20ch;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+  }
+
+  .lede {
+    max-width: 52ch;
+    color: var(--on-dark-muted);
+    font-size: 1.1rem;
+  }
+
+  .readout {
+    color: rgb(236 230 245 / 0.65);
+  }
+</style>

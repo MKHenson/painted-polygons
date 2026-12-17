@@ -1,15 +1,15 @@
 ---
 import Logo from './Logo.astro';
-import { NAV, SITE } from '../config';
+import { NAV, PLAY, SITE } from '../config';
 
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const isCurrent = (href: string) => path.startsWith(href);
 ---
 
-<header class="header">
+<header class="header on-night">
   <div class="inner">
     <a class="brand" href="/">
-      <Logo size={44} />
+      <Logo size={40} />
       <span>{SITE.name}</span>
     </a>
     <nav aria-label="Main">
@@ -23,6 +23,11 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
             </li>
           ))
         }
+        <li>
+          <a class="button button-solid play" href={PLAY.href} aria-current={isCurrent(PLAY.href) ? 'page' : undefined}>
+            {PLAY.label}
+          </a>
+        </li>
       </ul>
     </nav>
   </div>
@@ -32,10 +37,13 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   .header {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 20;
     height: var(--header-h);
-    background: var(--paper);
-    border-bottom: 2px solid var(--charcoal);
+    background: color-mix(in srgb, var(--night) 92%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    color: var(--on-dark);
   }
 
   .inner {
@@ -52,38 +60,52 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     align-items: center;
     gap: 10px;
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   ul {
     display: flex;
-    gap: clamp(12px, 3vw, 28px);
+    align-items: center;
+    gap: clamp(14px, 3vw, 30px);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  nav a {
-    font-weight: 700;
+  nav a:not(.button) {
+    padding-block: 6px;
+    border-bottom: 2px solid transparent;
+    color: var(--on-dark-muted);
+    font-weight: 600;
     text-decoration: none;
-    padding-block: 4px;
-    border-bottom: 3px solid transparent;
+    white-space: nowrap;
   }
 
-  nav a:hover {
-    border-color: var(--ochre);
+  nav a:not(.button):hover {
+    color: var(--on-dark);
   }
 
-  nav a[aria-current='page'] {
-    border-color: var(--sky);
+  nav a[aria-current='page']:not(.button) {
+    border-color: var(--neon);
+    color: var(--on-dark);
   }
 
-  @media (max-width: 560px) {
+  .play {
+    padding: 9px 18px;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 620px) {
     .brand span {
       display: none;
+    }
+
+    nav a:not(.button) {
+      font-size: 0.9rem;
     }
   }
 </style>

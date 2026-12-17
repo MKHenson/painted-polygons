@@ -19,8 +19,10 @@ export const SOCIALS = [
 ];
 
 export const NAV = [
-  { label: 'Play', href: '/' },
-  { label: 'Blog', href: '/blog/' },
+  { label: 'Field notes', href: '/blog/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
+
+/** The game's own page. The header shows it as a button. */
+export const PLAY = { label: 'Play', href: '/play/' };

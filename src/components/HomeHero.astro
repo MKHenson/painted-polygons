@@ -1,0 +1,198 @@
+---
+import { Image, getImage } from 'astro:assets';
+import sky from '../assets/screenshots/understory-nightsky.jpg';
+import inside from '../assets/screenshots/understory-plains.jpg';
+import { PLAY } from '../config';
+
+const portalView = await getImage({ src: inside, width: 960 });
+---
+
+<section class="hero on-night" data-hero data-portal-src={portalView.src}>
+  <Image src={sky} alt="" widths={[1280, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <canvas aria-hidden="true"></canvas>
+  <div class="copy">
+    <p class="label">A Painted Polygons game</p>
+    <h1>RE&#8209;WILD</h1>
+    <p class="lede">The wild remembers. Step through the portal and see it for yourself.</p>
+    <div class="actions">
+      <a class="button button-solid" href={PLAY.href}>Play now</a>
+      <a class="link" href="/blog/">Read the field notes</a>
+    </div>
+  </div>
+  <p class="readout status"><b>Portal open</b><span>T −12,004 yrs</span><span>Temperate grassland</span><span>Night · 02:40</span></p>
+</section>
+
+<script>
+  import { World, fit, smooth, clamp, CAM, FOCAL, reducedMotion } from '../lib/terrain';
+  import { Arcs, drawPortal } from '../lib/portal';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const canvas = hero?.querySelector('canvas');
+
+  if (hero && canvas) {
+    const reduce = reducedMotion();
+    const PORTAL = { x: 1.3, z: 4.2, r: 0.6 };
+    const world = new World({ seed: 11, amp: 1.5, base: 0.16, clearing: { x: PORTAL.x, z: PORTAL.z, r: 0.9 } });
+    const ground = world.heightAt(PORTAL.x, PORTAL.z) * 0.2;
+    const arcs = new Arcs();
+    const inside = new Image();
+    inside.src = hero.dataset.portalSrc ?? '';
+
+    const FORM_MS = 4600;
+    const PULSE_EVERY = 2600;
+    const PULSE_LIFE = 5200;
+    const PULSE_REACH = 15;
+    let start = performance.now();
+    let last = start;
+    let visible = true;
+    let raf = 0;
+
+    const frame = (now: number) => {
+      raf = 0;
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const [W, H] = fit(canvas);
+      const g = canvas.getContext('2d');
+      if (!g) return;
+      g.clearRect(0, 0, W, H);
+
+      const narrow = W / H < 0.9;
+      const horizon = H * (narrow ? 0.7 : 0.64);
+      const elapsed = now - start;
+      const T = reduce ? 1.2 : Math.min(1.2, (elapsed / FORM_MS) * 1.2);
+      const open = reduce ? 1 : smooth(clamp((T - 0.95) / 0.25, 0, 1));
+      const f = W * FOCAL;
+      const R = ((PORTAL.r * f) / PORTAL.z) * (narrow ? 1.3 : 1);
+      if (!reduce && open >= 1) arcs.update(dt, R);
+      else arcs.flash = 0;
+
+      // Once formed, the portal sends rings out across the land, as if it keeps the terrain in being.
+      const pulses = [];
+      if (!reduce && T >= 1.2) {
+        const since = elapsed - FORM_MS;
+        for (let k = Math.max(0, Math.floor((since - PULSE_LIFE) / PULSE_EVERY) + 1); k <= Math.floor(since / PULSE_EVERY); k++) {
+          const t = (since - k * PULSE_EVERY) / PULSE_LIFE;
+          pulses.push({ x: PORTAL.x, z: PORTAL.z, radius: t * PULSE_REACH, width: 0.9 + t * 1.2, strength: Math.sin(Math.PI * Math.min(1, t * 1.15)) * 0.8 });
+        }
+      }
+
+      world.draw(g, W, H, { horizon, T, pal: 'night', light: open > 0 ? { x: PORTAL.x, z: PORTAL.z, flash: arcs.flash * open } : null, pulses });
+      const sx = narrow ? W * 0.64 : W / 2 + (PORTAL.x * f) / PORTAL.z;
+      const groundY = horizon + ((CAM - ground) * f) / PORTAL.z;
+      drawPortal(g, sx, groundY - R * 0.9, R, now, arcs, inside, open);
+
+      if (!reduce && visible) raf = requestAnimationFrame(frame);
+    };
+
+    const run = () => {
+      last = performance.now();
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) run();
+    }).observe(hero);
+    inside.addEventListener('load', run);
+    if (reduce) addEventListener('resize', run);
+    run();
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    height: clamp(560px, calc(100svh - var(--header-h)), 880px);
+    overflow: hidden;
+    background: var(--night);
+    color: var(--on-dark);
+  }
+
+  .hero :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    filter: saturate(1.1) brightness(0.9);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgb(9 7 16 / 0.8), rgb(9 7 16 / 0.25) 55%, transparent);
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+  }
+
+  .copy {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    gap: 22px;
+    max-width: 620px;
+    padding-top: clamp(56px, 11vh, 130px);
+    padding-inline: clamp(var(--gutter), 6vw, 112px) var(--gutter);
+  }
+
+  .label {
+    color: var(--neon);
+    letter-spacing: 0.22em;
+  }
+
+  h1 {
+    font-size: clamp(3.2rem, 10vw, 7rem);
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+
+  .lede {
+    max-width: 30ch;
+    color: var(--on-dark-muted);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .status {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0;
+    padding-inline: clamp(var(--gutter), 6vw, 112px) var(--gutter);
+    color: rgb(236 230 245 / 0.7);
+  }
+
+  .status b {
+    color: var(--neon-light);
+    font-weight: 600;
+  }
+
+  @media (max-width: 620px) {
+    .copy {
+      padding-top: 40px;
+    }
+
+    .hero::after {
+      background: linear-gradient(180deg, rgb(9 7 16 / 0.75), rgb(9 7 16 / 0.1) 60%);
+    }
+  }
+</style>

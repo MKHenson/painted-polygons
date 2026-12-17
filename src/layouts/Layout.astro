@@ -2,6 +2,7 @@
 import { Font } from 'astro:assets';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import PaperBackdrop from '../components/PaperBackdrop.astro';
 import { SITE } from '../config';
 import '../styles/global.css';
 
@@ -22,6 +23,7 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
@@ -29,6 +31,7 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0d0b14" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title ?? SITE.name} />
     <meta property="og:description" content={description} />
@@ -37,14 +40,26 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-mono" />
     <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
+    <PaperBackdrop />
     <main id="main">
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      // Glass rims light up nearest the pointer, as in the game.
+      document.addEventListener('pointermove', (e) => {
+        const el = (e.target as Element | null)?.closest<HTMLElement>('.glass');
+        if (!el) return;
+        const b = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - b.left}px`);
+        el.style.setProperty('--my', `${e.clientY - b.top}px`);
+      });
+    </script>
   </body>
 </html>

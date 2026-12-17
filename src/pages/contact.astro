@@ -1,21 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageBand from '../components/PageBand.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { SITE } from '../config';
 ---
 
 <Layout title="Contact" description="Get in touch with Painted Polygons about RE-WILD, press or collaboration.">
+  <PageBand label="Contact" title="Send a signal" lede="Questions, press, bug reports, or a screenshot you want to share." />
   <section class="section wrap">
-    <p class="label">Contact</p>
-    <h1>Say hello.</h1>
     <div class="grid">
-      <div class="block">
-        <h2>Email</h2>
+      <div class="glass glass-light panel block">
+        <p class="label">Email</p>
+        <h2>Write to the studio</h2>
         <p>For press, collaboration, bug reports or just to share a screenshot.</p>
         <a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       </div>
-      <div class="block">
-        <h2>Socials</h2>
+      <div class="glass glass-light panel block">
+        <p class="label">Socials</p>
+        <h2>Follow along</h2>
         <p>Dev videos go out on YouTube. Smaller updates, clips and screenshots go on the others.</p>
         <SocialLinks />
       </div>
@@ -24,40 +26,36 @@ import { SITE } from '../config';
 </Layout>
 
 <style>
-  h1 {
-    margin-top: 8px;
-    font-size: clamp(2.8rem, 7vw, 4.5rem);
-  }
-
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 48px;
-    margin-top: 48px;
+    gap: 28px;
   }
 
   .block {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
-    padding-top: 24px;
-    border-top: 2px solid var(--charcoal);
+    gap: 14px;
+  }
+
+  .label {
+    color: var(--umber);
   }
 
   h2 {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
 
-  .block p {
+  .block p:not(.label) {
     color: var(--ink-muted);
   }
 
   .email {
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 3vw, 1.6rem);
-    font-weight: 800;
-    color: var(--sky-dark);
+    font-family: var(--font-mono);
+    font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+    font-weight: 600;
+    color: var(--link);
     overflow-wrap: anywhere;
   }
 </style>

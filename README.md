@@ -18,7 +18,7 @@ Home of Painted Polygons and RE-WILD, built with [Astro](https://astro.build).
 
 ## The game
 
-The home page embeds the RE-WILD client in an iframe. The client is built and deployed from the
+The Play page (`/play/`) embeds the RE-WILD client in an iframe. The client is built and deployed from the
 rewild repo to its own bucket; this site only points at it.
 
 Set `PUBLIC_GAME_URL` to the client's origin. Serve the client from a subdomain of this site,

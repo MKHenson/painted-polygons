@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import PageBand from '../../components/PageBand.astro';
 import YouTube from '../../components/YouTube.astro';
 import { formatDate, getPosts, type Post } from '../../lib/posts';
 
@@ -17,79 +18,88 @@ interface Props {
 const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, cover, coverAlt, tags } = post.data;
 const { Content } = await render(post);
+const dated = `Field note · ${formatDate(pubDate)}${updatedDate ? ` · Updated ${formatDate(updatedDate)}` : ''}`;
 ---
 
 <Layout title={title} description={description} image={cover?.src}>
-  <article class="section wrap">
-    <header>
-      <p class="label">
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-        {updatedDate && <span> · Updated {formatDate(updatedDate)}</span>}
-      </p>
-      <h1>{title}</h1>
-      <p class="lede">{description}</p>
-    </header>
-    {cover && <Image class="cover" src={cover} alt={coverAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 1120px) 100vw, 1120px" />}
-    <div class="prose body">
-      <Content components={{ YouTube }} />
-    </div>
-    {
-      tags.length > 0 && (
-        <ul class="tags">
-          {tags.map((tag) => (
-            <li class="label">{tag}</li>
-          ))}
-        </ul>
-      )
-    }
-    <a class="back" href="/blog/">All posts</a>
-  </article>
+  <PageBand label={dated} title={title} lede={description} />
+  <section class="section wrap">
+    <article class="glass glass-light panel note">
+      {
+        tags.length > 0 && (
+          <p class="readout tagline">
+            <span>{formatDate(pubDate)}</span>
+            <span>{tags.join(' · ')}</span>
+          </p>
+        )
+      }
+      {
+        cover && (
+          <figure class="cover">
+            <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 1120px) 100vw, 1040px" />
+            <span class="hud tl" />
+            <span class="hud br" />
+          </figure>
+        )
+      }
+      <div class="prose body">
+        <Content components={{ YouTube }} />
+      </div>
+      <a class="link back" href="/blog/">← All field notes</a>
+    </article>
+  </section>
 </Layout>
 
 <style>
-  header {
-    max-width: var(--prose-width);
+  .note {
+    display: grid;
+    gap: 32px;
   }
 
-  h1 {
-    margin-top: 12px;
-    font-size: clamp(2.4rem, 6vw, 4rem);
-  }
-
-  .lede {
-    margin-top: 16px;
-    color: var(--ink-muted);
-    font-size: 1.2rem;
+  .tagline {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 8px;
+    border-block: 1px solid var(--ink);
+    color: var(--umber);
   }
 
   .cover {
+    position: relative;
+    margin: 0;
+  }
+
+  .cover img {
     width: 100%;
-    margin-top: 40px;
-    border-radius: var(--radius);
+  }
+
+  .hud {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--neon);
+  }
+
+  .tl {
+    top: -7px;
+    left: -7px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .br {
+    bottom: -7px;
+    right: -7px;
+    border-left: 0;
+    border-top: 0;
   }
 
   .body {
-    margin-top: 40px;
     font-size: 1.1rem;
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 40px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tags li {
-    padding: 4px 10px;
-    background: var(--paper-dark);
-  }
-
   .back {
-    display: inline-block;
-    margin-top: 32px;
-    font-weight: 700;
+    justify-self: start;
   }
 </style>
