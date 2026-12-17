@@ -2,10 +2,10 @@ export const SITE = {
   name: 'Painted Polygons',
   tagline: 'Hand-painted worlds, one polygon at a time.',
   description: 'Painted Polygons is an indie studio making RE-WILD, a game about time travel and natural history that you can play in your browser.',
-  email: 'hello@painted-polygons.com',
+  email: 'hello@paintedpolygons.com',
 };
 
-/** Origin of the RE-WILD client build. The home page embeds it in an iframe. */
+/** Origin of the RE-WILD client build. The Play page embeds it in an iframe. */
 export const GAME_URL: string =
   import.meta.env.PUBLIC_GAME_URL || 'https://rewild-client.s3-website.fr-par.scw.cloud';
 

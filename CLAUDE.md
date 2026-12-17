@@ -1,4 +1,4 @@
-# painted-polygons.com
+# paintedpolygons.com
 
 - Static Astro site for the Painted Polygons studio and its game RE-WILD. See README.md for commands, posts and deployment.
 - The game itself lives in the rewild repo; this site embeds its deployed build in an iframe (`src/components/GameStage.astro`).

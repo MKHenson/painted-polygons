@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.painted-polygons.com/sitemap-index.xml
+Sitemap: https://www.paintedpolygons.com/sitemap-index.xml

@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://www.painted-polygons.com',
+  site: 'https://www.paintedpolygons.com',
   integrations: [mdx(), sitemap()],
   fonts: [
     {

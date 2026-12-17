@@ -1,4 +1,4 @@
-# painted-polygons.com
+# paintedpolygons.com
 
 Home of Painted Polygons and RE-WILD, built with [Astro](https://astro.build).
 
@@ -22,7 +22,7 @@ The Play page (`/play/`) embeds the RE-WILD client in an iframe. The client is b
 rewild repo to its own bucket; this site only points at it.
 
 Set `PUBLIC_GAME_URL` to the client's origin. Serve the client from a subdomain of this site,
-such as `https://play.painted-polygons.com`: the game keeps its saves in IndexedDB, and browsers
+such as `https://play.paintedpolygons.com`: the game keeps its saves in IndexedDB, and browsers
 partition the storage of a cross-site iframe, so a same-site origin keeps saves shared between the
 embedded and the standalone game. That origin must also be in the asset bucket's CORS
 `AllowedOrigins` (see the rewild deployment docs).
