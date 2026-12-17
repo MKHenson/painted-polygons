@@ -1,6 +1,4 @@
-'use strict';
-
-const { createChallenge, verifySolution, pbkdf2 } = require('altcha/lib');
+import { createChallenge, verifySolution, pbkdf2 } from 'altcha/lib';
 
 const ALTCHA = { algorithm: 'PBKDF2/SHA-256', cost: 5000, ttl: 300 };
 
@@ -119,4 +117,4 @@ async function handle(event) {
   }
 }
 
-module.exports = { handle };
+export { handle };

@@ -1,8 +1,14 @@
 {
   "name": "contact",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild handler.js --bundle --platform=node --target=node22 --format=esm --outfile=dist/handler.js"
+  },
   "dependencies": {
     "altcha": "^3.9.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
   }
 }

@@ -57,8 +57,8 @@ One-time setup:
 2. **API key**: in Scaleway IAM create an application with `TransactionalEmailEmailApiCreate` (or
    `TransactionalEmailFullAccess`) on the project, and an API key for it.
 3. **Function**: in Serverless Functions create a namespace and a function named `contact`: runtime Node 22,
-   handler `handler.handle`, public. For the first version, run `npm ci --omit=dev` in `functions/contact/`
-   and upload a zip of the folder's contents.
+   handler `handler.handle`, public. For the first version, run `npm ci` and `npm run build` in
+   `functions/contact/`, then upload a zip containing only `dist/handler.js`.
 4. **Function settings**:
 
    | Name               | Kind   | Value                                                       |

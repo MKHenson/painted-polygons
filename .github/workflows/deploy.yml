@@ -66,7 +66,7 @@ jobs:
           API: https://api.scaleway.com/functions/v1beta1/regions/${{ vars.SCW_REGION }}/functions/${{ vars.SCW_CONTACT_FUNCTION_ID }}
           TOKEN: ${{ secrets.SCW_SECRET_KEY }}
         run: |
-          (cd functions/contact && npm ci --omit=dev && zip -q -r ../../contact.zip .)
+          (cd functions/contact && npm ci && npm run build && cd dist && zip -q ../../../contact.zip handler.js)
           size=$(stat -c %s contact.zip)
           url=$(curl --fail-with-body -sS -H "X-Auth-Token: $TOKEN" "$API/upload-url?content_length=$size" | jq -r .url)
           curl --fail-with-body -sS -X PUT -H "Content-Type: application/octet-stream" --data-binary @contact.zip "$url"
