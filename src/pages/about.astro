@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Logo from '../components/Logo.astro';
 import PageBand from '../components/PageBand.astro';
+import ZoomImage from '../components/ZoomImage.astro';
 import pelagic from '../assets/screenshots/pelagic.jpg';
 import mountains from '../assets/screenshots/understory-mountains.jpg';
 import night from '../assets/screenshots/understory-nightsky.jpg';
@@ -17,8 +17,10 @@ import night from '../assets/screenshots/understory-nightsky.jpg';
       <div>
         <p class="label">Our mascot</p>
         <p class="lede">
-          Painted Polygons is an independent studio making RE-WILD, and the engine it runs on. Our mascot is a painted
-          dog: a wild dog that ranges far, works as a pack and never stops moving.
+          Painted Polygons is an independent studio making RE-WILD, and the engine it runs on. Our mascot is an African
+          painted wolf or wild dog: an endurance hunter, working as a pack, who never stops moving. An animal
+          who shares its name with our studio, and is brimming with energy, curiosity and beauty. A perfect mascot
+          for a small studio with a wild streak.
         </p>
       </div>
     </div>
@@ -27,31 +29,37 @@ import night from '../assets/screenshots/understory-nightsky.jpg';
       <div class="glass glass-light panel prose">
         <h2>The game</h2>
         <p>
-          RE-WILD is a game about time travel and natural history. The world is procedural and endless: oceans, lakes,
-          deserts, grasslands and forests fall where a climate model of temperature and moisture puts them. A day and
-          night cycle drives the weather, and the wind, rain and wildlife sound like it.
+          RE-WILD is a game about time travel and natural history, about exploration and discovery in a world that
+          feels both familiar and alien. It's about life on Earth in all its beauty and terror, and the forces that
+          shape it. It's about us, and our place in the world. Above all, it's an adventure.
         </p>
         <p>
-          It runs in the browser with nothing to install. Everything you see is drawn by an engine written from scratch
-          for WebGPU, and the level editor is part of the game.
+          Development is open and ongoing, with new builds released every few months. It runs in the browser with nothing to install,
+          and no login requirements. The engine is written in WebGPU, Typescript and Rust; though there may be other ports as development progresses.
+          There will also be a rich editor experience for those who want to create their own worlds and share them with others. The same 
+          editor I use to build the game will be available to players.
+        </p>
+        <p>
+          There's a lot more to say about the game, but keep in mind its early days and why not just step through the portal and see for yourself?
         </p>
         <h2>The studio</h2>
         <p>
-          Painted Polygons is Mathew Henson, a developer who has spent years making 3D on the web. RE-WILD is built in the
-          open, one milestone at a time, and each milestone gets a post and a video on the blog.
+          Painted Polygons is Mathew Henson, a solo developer who's passionate about what he does. RE-WILD is built in the
+          open, one milestone at a time, and each milestone gets a post and a video on the blog. So if you want to follow along, or even contribute, 
+          you can do so by subscribing to the newsletter, following the blog or finding Mat on social media.
         </p>
       </div>
       <div class="shots">
         <figure>
-          <Image src={pelagic} alt="Clear water lapping onto a pale beach" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 440px" />
+          <ZoomImage src={pelagic} alt="Clear water lapping onto a pale beach" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 440px" />
           <figcaption class="readout">Coast · 11:05</figcaption>
         </figure>
         <figure>
-          <Image src={mountains} alt="Forested mountains under a hazy sky" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 440px" />
+          <ZoomImage src={mountains} alt="Forested mountains under a hazy sky" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 440px" />
           <figcaption class="readout">Mountains · 16:30</figcaption>
         </figure>
         <figure>
-          <Image src={night} alt="A starry night sky over the plains" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 440px" />
+          <ZoomImage src={night} alt="A starry night sky over the plains" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 440px" />
           <figcaption class="readout">Plains · 02:40</figcaption>
         </figure>
       </div>

@@ -38,6 +38,9 @@ URL (`/blog/<slug>/`). Frontmatter fields are defined in `src/content.config.ts`
 
 Posts can use `<YouTube id="..." title="..." />` without importing it.
 
+Images in a post open full screen when clicked, unless they are inside a link or have `data-no-zoom`. Elsewhere,
+use `ZoomImage` in place of `Image` to make a picture open full screen.
+
 ## Newsletter
 
 The signup form posts to the [Buttondown](https://buttondown.com) list named in

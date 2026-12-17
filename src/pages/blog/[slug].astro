@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PageBand from '../../components/PageBand.astro';
+import ZoomImage from '../../components/ZoomImage.astro';
 import YouTube from '../../components/YouTube.astro';
 import { formatDate, getPosts, type Post } from '../../lib/posts';
 
@@ -36,7 +36,7 @@ const dated = `Field note · ${formatDate(pubDate)}${updatedDate ? ` · Updated 
       {
         cover && (
           <figure class="cover">
-            <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 1120px) 100vw, 1040px" />
+            <ZoomImage src={cover} alt={coverAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 1120px) 100vw, 1040px" />
             <span class="hud tl" />
             <span class="hud br" />
           </figure>

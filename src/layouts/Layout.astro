@@ -3,6 +3,7 @@ import { Font } from 'astro:assets';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import PaperBackdrop from '../components/PaperBackdrop.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { SITE } from '../config';
 import '../styles/global.css';
 
@@ -51,6 +52,7 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
       <slot />
     </main>
     <SiteFooter />
+    <Lightbox />
     <script>
       // Glass rims light up nearest the pointer, as in the game.
       document.addEventListener('pointermove', (e) => {

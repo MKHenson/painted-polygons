@@ -1,0 +1,11 @@
+---
+import type { ComponentProps } from 'astro/types';
+import { Image, getImage } from 'astro:assets';
+
+type Props = ComponentProps<typeof Image> & { src: ImageMetadata };
+
+const { src, ...rest } = Astro.props;
+const full = await getImage({ src, width: Math.min(src.width, 2560) });
+---
+
+<Image src={src} {...rest} data-zoom={full.src} />
