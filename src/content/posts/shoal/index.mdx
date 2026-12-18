@@ -1,0 +1,120 @@
+---
+title: Into the depths
+description: Dive in, the water is great
+pubDate: 2026-12-18
+cover: ./leap.webp
+coverAlt: A killer whale leaps into the air
+tags: [news, rewild, milestones]
+---
+
+For the last 3 months I've been underwater. Not literally, but it's felt like it. Shoal is the biggest milestone
+RE-WILD has had so far: 62+ commits that take us out to the seas, lakes and rivers, and now, for the first time,
+they're teeming with life. It's just about ready to be merged, so I wanted to show you what's been going on.
+
+A _shoal_ is a group of fish swimming together, which felt like the right name for a milestone about bringing the water
+to life. Here's what that turned into.
+
+## A world under the waves
+
+Up to now, the land had biomes and the sea was just water. Now the sea has biomes of its own, chosen by temperature and
+depth. Shallow coasts get seagrass meadows. Cooler shelves grow kelp forests, and warm ones grow reefs. Further out the
+bed falls away to sand flats and open ocean. Each biome has its own bed, its own plants and its own creatures.
+
+![Sunlight filtering down through a kelp forest onto a stony sea bed](./kelp-forest.webp)
+
+Some coasts get special treatment. Rock pool shores are scattered with boulders, sandbars and drifts of seaweed, and
+strands run out as long, gentle beaches where crabs come up to wander the sand.
+
+![Boulders, sandbars and seaweed in the shallow green water of a rock pool coast](./rock-pools.webp)
+
+![A red crab on the wet sand at the water's edge, with boulders in the shallows behind it](./crab-strand.webp)
+
+The water itself changed too. Biomes now tint the water above them, scale how hard the surf breaks, and can float films
+on the surface, such as duckweed on a still pond or lines of scum gathered along the shore.
+
+## Water from the land
+
+Part way through, Shoal grew a second milestone of its own, called Watershed. Lakes, streams and waterfalls are no
+longer painted on. They're worked out from the shape of the ground.
+
+You place a _water pin_ where the water starts, and the game pours water from it until it finds a way out. Water
+that spills over runs downhill as a stream, and where the ground drops steeply it becomes a waterfall, with spray, mist
+and a roar you can hear from a long way off. Sculpt the land and the water follows: raise a dam and the lake rises, cut
+a gap and it drains. The world places its own pins too, so every seed has its own springs, lakes and rivers.
+
+![A waterfall spilling off a granite cliff into a stream that runs down to a pond](./waterfall.webp)
+
+![A clear lake with stones and weed on its bed, a spear held in the foreground](./lake.webp)
+
+Lakes have their own life: minnows school in the shallows, trout patrol their territory, and crabs clean up the beds. If
+you're patient, and a little lucky, you might be able to catch a fish for a snack.
+
+![A lone trout hanging in murky green lake water, with weed below](./trout.webp)
+
+## Everything swims
+
+The animals of the oceans and lakes posed an interesting technical challenge, especially regarding animation. 
+I wanted to show the different behaviours of fish and mammals and create complex interactions with each other and 
+the player. For that reason, nearly all animations of the sea creatures are done procedurally - i.e. without any
+hand-made animation. Though there are still some areas where I had to animate it by hand, most of what you will see
+is done by their behaviours, wants and needs. Swim through shoals of mackerel, watch tuna hunt sardines, and keep an
+eye on the predators stalking you and the fish below.
+
+## Things with teeth
+
+The ocean got dangerous. **Sharks** hunt alone. They come in all sizes, and the bigger ones are bolder. They'll circle
+you, test you, and sometimes commit. A shark can grab you and drag you down, and you'll need to struggle free before
+your air runs out. So be careful, keep an eye out, and don't get in the water if you're bleeding!
+
+![A great white shark swimming straight towards the camera, out of the blue](./great-white.webp)
+
+**Orcas** are the most complex creatures you'll meet. They travel in pods of three to six.
+They hunt as a pack and share the kill. Keep an eye on the surface to see their breath. They
+leap, spy hop and slap their tails. If you keep still, they'll come over to have a look at you. If they're fed and
+calm, they'll play, and sometimes they'll do other things. They're my favourite thing in the
+game right now. But just like in real life, you don't know what they're thinking, so be careful.
+
+![Two orcas swimming in clear green water just off a sandy beach](./orcas-hunting.webp)
+
+![Orcas feeding in deep blue water, with a school of fish in the distance](./orcas-feeding.webp)
+
+And then there's the **whale shark**. It's a gentle giant that never fights back. It filter feeds, skimming through
+schools of fish with its mouth wide open. Swim up beside one and you can grab its fin and ride along, at least until
+it decides to dive.
+
+![A whale shark with its mouth wide open, swimming through a school of striped fish](./hungry.webp)
+
+Underneath all of this is a shared health model. Creatures and the player take damage, bleed in the water and can
+die. Fish caught on land flail. The dead roll belly up and sink or float. Bodies become food for whatever's hungry,
+and a hurt animal might just turn on whoever hurt it.
+
+## A spear and a backpack
+
+You're not entirely defenceless though. This milestone introduces you as a player and what you bring along.
+You now carry a spear that you can thrust or throw, and what you catch goes into a
+backpack with slots, weight limits and a quick bar. It's the start of the survival side of the game, and there's lots
+more to come there. To accommodate these new systems, I've completely reworked the UI.
+
+![The small backpack open, holding apples and a sandwich, with two spears in the quick bar](./backpack.webp)
+
+## Better light
+
+Not everything in Shoal was wet. I also overhauled the lighting, with better physically based shading and atmosphere,
+added temporal upscaling to keep it all running smoothly, and made a long list of performance fixes along the way.
+Here are a few of my favourite moments from testing.
+
+![Sunlight breaking through a large cloud over a grassy plain scattered with boulders](./creation.webp)
+
+![Rain drops on the lens as the sky clears over a golden meadow below a mountain](./after-the-rain.webp)
+
+![The sun setting over wet sand ripples and shallow water](./sunset.webp)
+
+![A sky full of stars over a dark beach lined with palm trees](./milky-way.webp)
+
+## What's next
+
+Shoal is about to be merged, and once it is, everything above will be in the build on the [Play](/play/) page. There's
+a list of rough edges I'd still like to smooth over, but it already feels like a different game, one where the world is
+something you share with other living things rather than just walk through.
+
+Thanks for reading, and if you get dragged under by a shark, let me know how it went.
