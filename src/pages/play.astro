@@ -4,5 +4,15 @@ import GameStage from '../components/GameStage.astro';
 ---
 
 <Layout title="Play" description="Play RE-WILD, a game about time travel and natural history, right in your browser.">
-  <GameStage />
+  <section class="play on-night">
+    <GameStage />
+  </section>
 </Layout>
+
+<style>
+  .play {
+    --stage-pad: clamp(16px, 4vw, 48px);
+    padding: var(--stage-pad) var(--gutter);
+    background: var(--night);
+  }
+</style>

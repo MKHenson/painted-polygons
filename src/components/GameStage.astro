@@ -6,7 +6,7 @@ import { GAME_URL } from '../config';
 
 <game-stage class="stage on-night" data-src={GAME_URL} data-state="idle">
   <div class="poster">
-    <Image src={poster} alt="" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <Image src={poster} alt="" widths={[960, 1600, 2400]} sizes="(max-width: 1600px) 100vw, 1600px" loading="eager" fetchpriority="high" />
     <div class="panel" data-for="idle">
       <h1>RE-WILD</h1>
       <p>A game about time travel and natural history. Explore it right here in your browser.</p>
@@ -84,13 +84,26 @@ import { GAME_URL } from '../config';
 
 <style>
   .stage {
+    --bar-h: 40px;
     position: relative;
     display: grid;
-    grid-template-rows: 1fr auto;
-    height: calc(100svh - var(--header-h));
-    min-height: 480px;
+    grid-template-rows: auto auto;
+    width: 100%;
+    max-width: min(1600px, calc((100svh - var(--header-h) - 2 * var(--stage-pad, 0px) - var(--bar-h)) * 16 / 9));
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--charcoal-light);
+    border-radius: var(--radius);
     background: var(--charcoal);
     color: var(--on-dark);
+    box-shadow: 0 24px 70px rgb(0 0 0 / 0.45);
+  }
+
+  .stage:fullscreen {
+    max-width: none;
+    grid-template-rows: 1fr;
+    border: 0;
+    border-radius: 0;
   }
 
   .poster,
@@ -105,6 +118,8 @@ import { GAME_URL } from '../config';
   .poster {
     position: relative;
     z-index: 1;
+    aspect-ratio: 16 / 9;
+    min-height: 340px;
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -132,7 +147,7 @@ import { GAME_URL } from '../config';
   }
 
   .panel h1 {
-    font-size: clamp(3rem, 9vw, 6rem);
+    font-size: clamp(2.6rem, 6vw, 5rem);
     letter-spacing: -0.04em;
   }
 
@@ -156,6 +171,7 @@ import { GAME_URL } from '../config';
   }
 
   .bar {
+    min-height: var(--bar-h);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -167,6 +183,10 @@ import { GAME_URL } from '../config';
 
   .stage:fullscreen .bar {
     display: none;
+  }
+
+  .stage:fullscreen .poster {
+    aspect-ratio: auto;
   }
 
   .actions {
